@@ -64,6 +64,15 @@ Alpine.start()
 | `max:length.X` | `x-validation.max:length.100` | Maximum string length    |
 | `checked`      | `x-validation.checked`        | Checkbox must be checked |
 
+### x-data Evaluations
+You can provide $prefix to any ModifierValue and call scoped x-data 
+
+```html
+<div x-data="{build_number: 5, min_supported_build: 3}">
+  <input x-model="min_supported_build" x-validation.max.$build_number="min_supported_build" />
+</div>
+```
+
 ### Combining Rules
 
 You can combine multiple validation rules on a single input:
