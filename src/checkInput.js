@@ -14,7 +14,13 @@ export function checkInput(
       return null
     }
 
-    const modValue = Number(modifiers[modIndex + 1])
+    let modValue = modifiers[modIndex + 1];
+    
+    if (modValue.startsWith("$")) {
+        modValue = evaluate(modValue.substring(1));
+    } else {
+        modValue = Number(modValue)
+    }
 
     return isNaN(modValue) ? null : modValue
   }
